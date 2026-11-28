@@ -168,7 +168,7 @@
             <Setter Property="Background" Value="Transparent" />
             <Setter Property="BorderThickness" Value="0" />
             <Setter Property="CornerRadius" Value="8" />
-            <Setter Property="Padding" Value="9,8" />
+            <Setter Property="Padding" Value="10,9" />
             <Setter Property="HorizontalAlignment" Value="Stretch" />
             <Setter Property="HorizontalContentAlignment" Value="Stretch" />
             <Setter Property="Foreground" Value="{DynamicResource TextDefault}" />
@@ -194,8 +194,11 @@
             <Setter Property="Foreground" Value="{DynamicResource DangerInk}" />
         </Style>
 
+        <!-- The red line keeps its ink under the pointer, as the prototype's .danger:hover does:
+             only the wash changes, never the colour of the words or the cross. -->
         <Style Selector="Button.rowMenuItem.danger:pointerover">
             <Setter Property="Background" Value="{DynamicResource DangerWash}" />
+            <Setter Property="Foreground" Value="{DynamicResource DangerInk}" />
         </Style>
 
         <!-- The prototype paints the menu's marks a step quieter than its words. -->
@@ -644,13 +647,13 @@
                                                     <TextBlock Grid.Column="1" Text="КНИГА"
                                                                Classes="columnHead" />
                                                     <TextBlock Grid.Column="2" Text="РАЗВОРОТЫ"
-                                                               Classes="columnHead" />
+                                                               Classes="columnHead" TextAlignment="Center" />
                                                     <TextBlock Grid.Column="3" Text="ФОТО"
-                                                               Classes="columnHead" />
+                                                               Classes="columnHead" TextAlignment="Center" />
                                                     <TextBlock Grid.Column="4" Text="СОСТОЯНИЕ"
-                                                               Classes="columnHead" />
+                                                               Classes="columnHead" TextAlignment="Center" />
                                                     <TextBlock Grid.Column="5" Text="ЦЕНА"
-                                                               Classes="columnHead" />
+                                                               Classes="columnHead" TextAlignment="Center" />
                                                 </Grid>
 
                                                 <Border Grid.Row="0" Height="1"
@@ -728,16 +731,19 @@
                                                                                    Text="{Binding Spreads}"
                                                                                    FontSize="12"
                                                                                    Foreground="{DynamicResource TextMuted}"
+                                                                                   TextAlignment="Center"
                                                                                    VerticalAlignment="Center" />
                                                                         <TextBlock Grid.Column="3"
                                                                                    Text="{Binding Photos}"
                                                                                    FontSize="12"
                                                                                    Foreground="{DynamicResource TextMuted}"
+                                                                                   TextAlignment="Center"
                                                                                    VerticalAlignment="Center" />
 
                                                                         <StackPanel Grid.Column="4"
                                                                                     Orientation="Horizontal"
                                                                                     Spacing="6"
+                                                                                    HorizontalAlignment="Center"
                                                                                     VerticalAlignment="Center"
                                                                                     IsVisible="{Binding IsFailed}">
                                                                             <Border Width="6" Height="6"
@@ -754,6 +760,7 @@
                                                                         <StackPanel Grid.Column="4"
                                                                                     Orientation="Horizontal"
                                                                                     Spacing="6"
+                                                                                    HorizontalAlignment="Center"
                                                                                     VerticalAlignment="Center"
                                                                                     IsVisible="{Binding IsFine}">
                                                                             <Border Width="6" Height="6"
@@ -767,6 +774,7 @@
                                                                         <StackPanel Grid.Column="4"
                                                                                     Orientation="Horizontal"
                                                                                     Spacing="6"
+                                                                                    HorizontalAlignment="Center"
                                                                                     VerticalAlignment="Center"
                                                                                     IsVisible="{Binding ShowsGroupUnconfigured}">
                                                                             <Border Width="6" Height="6"
@@ -780,6 +788,7 @@
                                                                         <StackPanel Grid.Column="4"
                                                                                     Orientation="Horizontal"
                                                                                     Spacing="6"
+                                                                                    HorizontalAlignment="Center"
                                                                                     VerticalAlignment="Center"
                                                                                     IsVisible="{Binding IsExcluded}">
                                                                             <Border Width="6" Height="6"
@@ -795,12 +804,14 @@
                                                                                    Text="{Binding PriceText}"
                                                                                    FontSize="12" FontWeight="Bold"
                                                                                    Foreground="{DynamicResource TextDefault}"
+                                                                                   TextAlignment="Center"
                                                                                    VerticalAlignment="Center"
                                                                                    IsVisible="{Binding !IsPriceEmpty}" />
                                                                         <TextBlock Grid.Column="5"
                                                                                    Text="{Binding PriceText}"
                                                                                    FontSize="12"
                                                                                    Foreground="{DynamicResource TextFaint}"
+                                                                                   TextAlignment="Center"
                                                                                    VerticalAlignment="Center"
                                                                                    IsVisible="{Binding IsPriceEmpty}" />
 
@@ -812,7 +823,10 @@
                                                                         <!-- The prototype's three dots, then the chevron: a 26 square of air
                                                                              around a mark that is smaller than the words beside it, so the
                                                                              two tools read as controls of the row rather than as glyphs
-                                                                             competing with it. Both are centred on the row's own height. -->
+                                                                             competing with it. Each mark is drawn in its own pixel grid with
+                                                                             Stretch=Fill, so the shape fills its box exactly and the box sits
+                                                                             in the middle of the button; a stretched sprite put the ink at the
+                                                                             top of the box instead, which is why both marks rode high. -->
                                                                         <Button Grid.Column="6"
                                                                                 x:Name="RowMenuButton"
                                                                                 Classes="ghostClear"
@@ -821,9 +835,11 @@
                                                                                 VerticalAlignment="Center"
                                                                                 AutomationProperties.Name="Действия с книгой"
                                                                                 Click="OnMoveBook">
-                                                                            <Path Width="12" Height="12" Stretch="Uniform"
+                                                                            <Path Width="12" Height="2.4" Stretch="Fill"
+                                                                                  HorizontalAlignment="Center"
+                                                                                  VerticalAlignment="Center"
                                                                                   Fill="{DynamicResource Slate500}"
-                                                                                  Data="M5 10.8a1.2 1.2 0 1 0 0 2.4a1.2 1.2 0 1 0 0-2.4M12 10.8a1.2 1.2 0 1 0 0 2.4a1.2 1.2 0 1 0 0-2.4M19 10.8a1.2 1.2 0 1 0 0 2.4a1.2 1.2 0 1 0 0-2.4" />
+                                                                                  Data="M0 1.2a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0-2.4 0M4.8 1.2a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0-2.4 0M9.6 1.2a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0-2.4 0" />
                                                                         </Button>
                                                                         <Button Grid.Column="7"
                                                                                 Classes="ghostClear"
@@ -833,11 +849,13 @@
                                                                                 AutomationProperties.Name="Файлы книги"
                                                                                 IsVisible="{Binding !IsExpanded}"
                                                                                 Click="OnToggleBook">
-                                                                            <Path Width="12" Height="12" Stretch="Uniform"
+                                                                            <Path Width="8" Height="4" Stretch="Fill"
+                                                                                  HorizontalAlignment="Center"
+                                                                                  VerticalAlignment="Center"
                                                                                   Stroke="{DynamicResource Slate500}"
-                                                                                  StrokeThickness="2.1"
+                                                                                  StrokeThickness="1.6"
                                                                                   StrokeLineCap="Round" StrokeJoin="Round"
-                                                                                  Data="M6 9l6 6 6-6" />
+                                                                                  Data="M0 0L4 4L8 0" />
                                                                         </Button>
                                                                         <Button Grid.Column="7"
                                                                                 Classes="ghostClear"
@@ -847,11 +865,13 @@
                                                                                 AutomationProperties.Name="Свернуть книгу"
                                                                                 IsVisible="{Binding IsExpanded}"
                                                                                 Click="OnToggleBook">
-                                                                            <Path Width="12" Height="12" Stretch="Uniform"
+                                                                            <Path Width="8" Height="4" Stretch="Fill"
+                                                                                  HorizontalAlignment="Center"
+                                                                                  VerticalAlignment="Center"
                                                                                   Stroke="{DynamicResource Slate500}"
-                                                                                  StrokeThickness="2.1"
+                                                                                  StrokeThickness="1.6"
                                                                                   StrokeLineCap="Round" StrokeJoin="Round"
-                                                                                  Data="M6 15l6-6 6 6" />
+                                                                                  Data="M0 4L4 0L8 4" />
                                                                         </Button>
 
                                                                         <!-- The prototype's .row-menu: a 344-wide card under the dots, a
@@ -862,10 +882,20 @@
                                                                                IsOpen="{Binding IsMenuOpen, Mode=TwoWay}"
                                                                                PlacementTarget="{Binding $parent[Grid]}"
                                                                                Placement="BottomEdgeAlignedRight"
-                                                                               HorizontalOffset="-14"
-                                                                               VerticalOffset="-2"
+                                                                               HorizontalOffset="16"
+                                                                               VerticalOffset="-16"
+                                                                               PlacementConstraintAdjustment="SlideX,SlideY"
                                                                                IsLightDismissEnabled="True">
-                                                                            <Border Classes="rowMenu">
+                                                                            <!-- The menu stays under its row, as the prototype hangs it: the
+                                                                                 positioner slides it instead of flipping it above the books,
+                                                                                 which put a card that belongs to one row over the group. -->
+                                                                            <!-- The popup is its own window, and a window clips what a card
+                                                                                 paints outside its own bounds - which is exactly where a
+                                                                                 shadow lives. The margin gives the lift its room, and the
+                                                                                 offsets above give back what the margin takes: the card
+                                                                                 still hangs fourteen pixels in from the row's right edge
+                                                                                 and two under it. -->
+                                                                            <Border Classes="rowMenu" Margin="30,14,30,30">
                                                                                 <StackPanel>
                                                                                     <TextBlock Text="ПЕРЕМЕСТИТЬ В ГРУППУ"
                                                                                                Classes="rowMenuLabel" />
@@ -882,13 +912,21 @@
                                                                                                             AutomationProperties.Name="{Binding Title}"
                                                                                                             Click="OnMenuEntry">
                                                                                                         <Grid ColumnDefinitions="Auto,*">
-                                                                                                            <Path Width="15" Height="15"
-                                                                                                                  Stretch="Uniform"
-                                                                                                                  VerticalAlignment="Center"
-                                                                                                                  StrokeThickness="1.6"
-                                                                                                                  StrokeLineCap="Round"
-                                                                                                                  StrokeJoin="Round"
-                                                                                                                  Data="{Binding Icon}" />
+                                                                                                            <!-- The sprite is drawn in its own 24-pixel grid and
+                                                                                                                 scaled to fifteen, as the prototype scales it: a
+                                                                                                                 plain stretch fitted the path's bounds to the box
+                                                                                                                 instead, which drew the cross twice its size and
+                                                                                                                 pushed both marks to the top of the line. -->
+                                                                                                            <Viewbox Width="15" Height="15"
+                                                                                                                     HorizontalAlignment="Center"
+                                                                                                                     VerticalAlignment="Center">
+                                                                                                                <Path Width="24" Height="24"
+                                                                                                                      Stretch="None"
+                                                                                                                      StrokeThickness="1.7"
+                                                                                                                      StrokeLineCap="Round"
+                                                                                                                      StrokeJoin="Round"
+                                                                                                                      Data="{Binding Icon}" />
+                                                                                                            </Viewbox>
                                                                                                             <StackPanel Grid.Column="1"
                                                                                                                         Margin="9,0,0,0"
                                                                                                                         Spacing="1">
