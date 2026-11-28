@@ -190,13 +190,24 @@
             <Setter Property="Foreground" Value="{DynamicResource TextStrong}" />
         </Style>
 
-        <Style Selector="Button.rowMenuItem.danger">
+        <!--
+            The row's class is its own and not «danger».
+
+            A class is an agreement across the whole product: «danger» already means the filled
+            red button of a panel, which has a height, a hairline, a pill radius, white words
+            and a red lift under the pointer. A menu row carrying the same name was quietly
+            wearing all of that - the measured height of forty-two, faint white under the name,
+            and a square red shadow at the pointer - while the row's own rules painted over only
+            what they happened to name. The menu's red line is a quiet line of a card, so it
+            asks for a class nothing else owns.
+        -->
+        <Style Selector="Button.rowMenuItem.rowMenuDanger">
             <Setter Property="Foreground" Value="{DynamicResource DangerInk}" />
         </Style>
 
         <!-- The red line keeps its ink under the pointer, as the prototype's .danger:hover does:
              only the wash changes, never the colour of the words or the cross. -->
-        <Style Selector="Button.rowMenuItem.danger:pointerover">
+        <Style Selector="Button.rowMenuItem.rowMenuDanger:pointerover">
             <Setter Property="Background" Value="{DynamicResource DangerWash}" />
             <Setter Property="Foreground" Value="{DynamicResource DangerInk}" />
         </Style>
@@ -206,7 +217,7 @@
             <Setter Property="Stroke" Value="{DynamicResource TextFaint}" />
         </Style>
 
-        <Style Selector="Button.rowMenuItem.danger Path">
+        <Style Selector="Button.rowMenuItem.rowMenuDanger Path">
             <Setter Property="Stroke" Value="{DynamicResource DangerInk}" />
         </Style>
     </UserControl.Styles>
@@ -907,7 +918,7 @@
                                                                                                     <Border Classes="rowMenuSeparator"
                                                                                                             IsVisible="{Binding IsSeparator}" />
                                                                                                     <Button Classes="rowMenuItem"
-                                                                                                            Classes.danger="{Binding IsDanger}"
+                                                                                                            Classes.rowMenuDanger="{Binding IsDanger}"
                                                                                                             IsVisible="{Binding !IsSeparator}"
                                                                                                             AutomationProperties.Name="{Binding Title}"
                                                                                                             Click="OnMenuEntry">

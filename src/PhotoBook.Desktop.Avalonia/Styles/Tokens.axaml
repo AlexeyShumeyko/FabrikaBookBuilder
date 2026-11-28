@@ -493,8 +493,13 @@
                  percent of ink. -->
             <Color x:Key="GhostHoverWash">#0B4A3A1C</Color>
 
-            <!-- A book's menu: the prototype's own shadow, a wide warm lift and a short one. -->
-            <BoxShadows x:Key="RowMenuShadow">0 26 60 0 #3D3C2D14, 0 4 12 0 #1A3C2D14</BoxShadows>
+            <!-- A book's menu: a warm lift and a short one under it. A popup is its own window,
+                 and that window ends two dozen pixels from the card - its room scales with the
+                 card's margins, and a menu that hangs by the foot of the window has no more.
+                 A sixty-blur lift reached past that room and was cut there, which drew a
+                 straight-edged band under the menu instead of a shadow. These are as deep as
+                 the room allows and end inside it. -->
+            <BoxShadows x:Key="RowMenuShadow">0 9 24 0 #4A3C2D1F, 0 3 8 0 #2E3C2D14</BoxShadows>
 
             <!-- The one line the recommended mode leads with: a warm box inside the card. -->
             <LinearGradientBrush x:Key="CalloutFill" StartPoint="0%,0%" EndPoint="35%,100%">
@@ -1105,8 +1110,8 @@
             <!-- The same wash at night: four and a half percent of white. -->
             <Color x:Key="GhostHoverWash">#0BFFFFFF</Color>
 
-            <!-- The book menu's lift at night: the prototype's black, deeper than the page. -->
-            <BoxShadows x:Key="RowMenuShadow">0 26 60 0 #80000000, 0 4 12 0 #40000000</BoxShadows>
+            <!-- The book menu's lift at night: the same room, in black. -->
+            <BoxShadows x:Key="RowMenuShadow">0 9 24 0 #8C000000, 0 3 8 0 #4D000000</BoxShadows>
 
             <LinearGradientBrush x:Key="CalloutFill" StartPoint="0%,0%" EndPoint="35%,100%">
                 <GradientStop Color="#1AFFCD2D" Offset="0" />
